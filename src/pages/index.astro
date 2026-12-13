@@ -136,8 +136,9 @@ const jsonLd = JSON.stringify({
             <p class="eyebrow mono">AIRDB CLOUD</p>
             <h1>不用懂云，<br />也能用好云。</h1>
             <p class="lede">
-              选一个你想做的事，看看网站、数据库或文件存储怎样开通、备份和监控。产品筹备中，演示不会创建资源或产生费用。
+              选一个你想做的事，看看网站、数据库或文件存储怎样开通、备份和监控。
             </p>
+            <p class="demo-status">产品筹备中 · 演示不会创建资源或产生费用。</p>
             <div class="hero-cta">
               <a
                 class="btn btn-primary"
@@ -795,8 +796,16 @@ const jsonLd = JSON.stringify({
         color: var(--ink-soft);
         max-width: 30em;
       }
+      .demo-status {
+        margin-top: 16px;
+        border-left: 3px solid var(--sky-deep);
+        padding-left: 12px;
+        font-size: .9rem;
+        color: var(--ink-soft);
+        text-wrap: pretty;
+      }
       .hero-cta {
-        margin-top: 34px;
+        margin-top: 24px;
         display: flex;
         flex-wrap: wrap;
         gap: 14px;
