@@ -114,9 +114,9 @@ const jsonLd = JSON.stringify({
             <span class="nav-burger" aria-hidden="true"></span>菜单
           </summary>
           <nav aria-label="站内导航">
-            <a href="#how">它怎么用</a>
+            <a href="#how">使用步骤</a>
             <a href="#scenarios">你的场景</a>
-            <a href="#trust">凭什么放心</a>
+            <a href="#trust">服务保障</a>
             <a href="#pricing">价格</a>
             <a class="nav-mail" href="mailto:info@airdb.com">联系我们</a>
           </nav>
@@ -136,8 +136,7 @@ const jsonLd = JSON.stringify({
             <p class="eyebrow mono">AIRDB CLOUD</p>
             <h1>不用懂云，<br />也能用好云。</h1>
             <p class="lede">
-              阿里云、腾讯云、AWS
-              很强大，但它们是为工程师造的。我们把这些专业能力封装成你能直接用的服务——你只说要办成什么事，剩下的是我们的工作。
+              选一个你想做的事，看看网站、数据库或文件存储怎样开通、备份和监控。产品筹备中，演示不会创建资源或产生费用。
             </p>
             <div class="hero-cta">
               <a
@@ -145,7 +144,7 @@ const jsonLd = JSON.stringify({
                 href="mailto:info@airdb.com?subject=%E6%88%91%E6%83%B3%E8%81%8A%E8%81%8A%E6%88%91%E7%9A%84%E5%9C%BA%E6%99%AF"
                 >和我们聊聊你的场景</a
               >
-              <a class="btn btn-ghost" href="#scenarios">先看看能办哪些事 ↓</a>
+              <a class="btn btn-ghost" href="#scenarios">查看适用场景 ↓</a>
             </div>
             <p class="hero-note">
               产品筹备中。这个网站上没有"立即购买"，也不会在上线前出现。
@@ -242,6 +241,7 @@ const jsonLd = JSON.stringify({
                 </ul>
                 <div class="prov-bar" aria-hidden="true"><span></span></div>
                 <p class="prov-done mono">● 上线完成 · 全程 58 秒（演示数据）</p>
+                <p class="panel-next"><button type="button" class="faux-btn" data-health>查看健康度 →</button></p>
               </div>
 
               <!-- 第 3 步：看健康度 -->
@@ -265,7 +265,7 @@ const jsonLd = JSON.stringify({
                   <li><span>安全证书</span><b class="ok">有效 · 自动续期</b></li>
                   <li><span>访问加速</span><b class="ok">已开启</b></li>
                 </ul>
-                <p class="health-note">出现异常时，我们先于你知道，并开始处理。</p>
+                <p class="health-note">以上为模拟数据，未开通真实资源。</p>
               </div>
             </div>
             <p class="demo-caption">
@@ -591,6 +591,9 @@ const jsonLd = JSON.stringify({
           timer = setInterval(() => show(current + 1), 4200);
         };
 
+        // Let readers finish a step before moving focus.
+        demo.addEventListener("focusin", () => { manual = true; stopAuto(); });
+        demo.addEventListener("pointerenter", () => { manual = true; stopAuto(); });
         tabs.forEach((t, k) => {
           t.addEventListener("click", () => {
             manual = true;
@@ -608,6 +611,10 @@ const jsonLd = JSON.stringify({
           });
         });
 
+        demo.querySelector('[data-health]')?.addEventListener('click', () => {
+          show(2);
+          tabs[2]?.focus();
+        });
         const picks = Array.from(demo.querySelectorAll<HTMLButtonElement>('.pick'));
         picks.forEach((pick, index) => pick.addEventListener('click', () => {
           manual = true;
@@ -617,6 +624,8 @@ const jsonLd = JSON.stringify({
             item.setAttribute('aria-pressed', String(item === pick));
           });
           const title = demo.querySelector('[data-provision-title]');
+          const health = demo.querySelector('.health-word');
+          if (health) health.textContent = ['官网', '数据库', '文件存储'][index] + ' · 运行正常';
           if (title) title.textContent = `正在为你搭建「${['官网', '数据库', '文件存储'][index]}」…`;
         }));
         demo.querySelector('[data-demo-next]')?.addEventListener('click', () => {
@@ -640,6 +649,7 @@ const jsonLd = JSON.stringify({
     </script>
 
     <style>
+      .demo-panel[hidden] { display: none; }
       button.pick { width: 100%; text-align: left; background: transparent; font: inherit; cursor: pointer; }
       button.faux-btn { border: 0; cursor: pointer; font: inherit; }
 
